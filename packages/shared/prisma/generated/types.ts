@@ -162,6 +162,11 @@ export const SurveyName = {
   USER_ONBOARDING: "user_onboarding",
 } as const;
 export type SurveyName = (typeof SurveyName)[keyof typeof SurveyName];
+export const Sender = {
+  USER: "USER",
+  ASSISTANT: "ASSISTANT",
+} as const;
+export type Sender = (typeof Sender)[keyof typeof Sender];
 export type Account = {
   id: string;
   user_id: string;
@@ -341,6 +346,11 @@ export type Comment = {
   updated_at: Generated<Timestamp>;
   content: string;
   author_user_id: string | null;
+};
+export type Conversations = {
+  id: string;
+  user_id: string;
+  started_at: Generated<Timestamp>;
 };
 export type CronJobs = {
   name: string;
@@ -609,6 +619,14 @@ export type MembershipInvitation = {
   created_at: Generated<Timestamp>;
   updated_at: Generated<Timestamp>;
 };
+export type Messages = {
+  id: string;
+  conversation_id: string;
+  user_id: string;
+  sender: Sender;
+  content: string;
+  timestamp: Generated<Timestamp>;
+};
 export type Model = {
   id: string;
   created_at: Generated<Timestamp>;
@@ -848,6 +866,7 @@ export type DB = {
   billing_meter_backups: BillingMeterBackup;
   blob_storage_integrations: BlobStorageIntegration;
   comments: Comment;
+  conversations: Conversations;
   cron_jobs: CronJobs;
   dashboard_widgets: DashboardWidget;
   dashboards: Dashboard;
@@ -864,6 +883,7 @@ export type DB = {
   llm_tools: LlmTool;
   media: Media;
   membership_invitations: MembershipInvitation;
+  messages: Messages;
   models: Model;
   observation_media: ObservationMedia;
   observations: LegacyPrismaObservation;

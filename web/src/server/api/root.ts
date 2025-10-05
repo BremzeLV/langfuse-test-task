@@ -45,6 +45,7 @@ import { plainRouter } from "@/src/features/support-chat/trpc/plainRouter";
 import { queueAssignmentRouter } from "@/src/features/annotation-queues/server/annotationQueueAssignments";
 import { surveysRouter } from "@/src/server/api/routers/surveys";
 import { naturalLanguageFilterRouter } from "@/src/features/natural-language-filters/server/router";
+import { conversationsRouter, assistantRouter } from "@/src/features/assistant";
 
 /**
  * This is the primary router for your server.
@@ -98,6 +99,8 @@ export const appRouter = createTRPCRouter({
   plainRouter: plainRouter,
   surveys: surveysRouter,
   naturalLanguageFilters: naturalLanguageFilterRouter,
+  conversations: conversationsRouter,
+  assistant: assistantRouter,
 });
 
 // export type definition of API
