@@ -8,9 +8,14 @@ import { Textarea } from "@/src/components/ui/textarea";
 interface ChatInputProps {
   onSendMessage: (message: string) => void;
   isActiveChat: boolean;
+  disabled?: boolean;
 }
 
-export const ChatInput = ({ onSendMessage, isActiveChat }: ChatInputProps) => {
+export const ChatInput = ({
+  onSendMessage,
+  isActiveChat,
+  disabled = false,
+}: ChatInputProps) => {
   const [message, setMessage] = useState("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -28,6 +33,26 @@ export const ChatInput = ({ onSendMessage, isActiveChat }: ChatInputProps) => {
       handleSubmit(e);
     }
   };
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (
+        disabled ||
+        document.activeElement instanceof HTMLInputElement ||
+        document.activeElement instanceof HTMLTextAreaElement ||
+        document.activeElement?.getAttribute("contenteditable") === "true"
+      ) {
+        return;
+      }
+
+      if (e.key.length === 1) {
+        textareaRef.current?.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [disabled]);
 
   useEffect(() => {
     if (textareaRef.current) {
@@ -48,10 +73,11 @@ export const ChatInput = ({ onSendMessage, isActiveChat }: ChatInputProps) => {
             placeholder="Send a message..."
             className="max-h-[200px] min-h-[52px] resize-none rounded-xl border-input bg-background px-4 py-3 text-sm focus-visible:ring-1 focus-visible:ring-ring"
             rows={1}
+            readOnly={disabled}
           />
           <Button
             type="submit"
-            disabled={!message.trim()}
+            disabled={!message.trim() || disabled}
             size="icon"
             className="h-[52px] w-[52px] shrink-0 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
           >

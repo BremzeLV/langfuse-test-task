@@ -1,32 +1,33 @@
-import { type Prisma } from "@langfuse/shared";
-import { type ConversationsDomain } from "./types";
+import {
+  CreateConversationInput,
+  GetConversationInput,
+  ConversationsDomain,
+  ListConversationsInput,
+} from "./types";
 import { prisma } from "@langfuse/shared/src/db";
 
 export class ConversationService {
   public static async listConversations(
-    userId: string,
-    include?: Prisma.ConversationsInclude,
+    input: ListConversationsInput,
   ): Promise<ConversationsDomain[]> {
     const conversations = await prisma.conversations.findMany({
-      where: { userId },
+      where: { userId: input.userId },
       orderBy: { startedAt: "desc" },
-      include,
+      include: input.include,
     });
 
     return conversations;
   }
 
   public static async getConversation(
-    conversationId: string,
-    userId: string,
-    include?: Prisma.ConversationsInclude,
+    input: GetConversationInput,
   ): Promise<ConversationsDomain | null> {
     const conversation = await prisma.conversations.findFirst({
       where: {
-        id: conversationId,
-        userId: userId,
+        id: input.conversationId,
+        userId: input.userId,
       },
-      include,
+      include: input.include,
     });
 
     if (!conversation) {
@@ -36,14 +37,13 @@ export class ConversationService {
     return conversation;
   }
 
-  public static async create(props: {
-    userId: string;
-    startedAt: Date;
-  }): Promise<ConversationsDomain> {
+  public static async create(
+    input: CreateConversationInput,
+  ): Promise<ConversationsDomain> {
     const conversation = await prisma.conversations.create({
       data: {
-        userId: props.userId,
-        startedAt: props.startedAt,
+        userId: input.userId,
+        startedAt: input.startedAt,
       },
     });
 

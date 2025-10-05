@@ -81,13 +81,18 @@ export default function AssistantChatContent({
               <ChatInput
                 onSendMessage={handleSendMessage}
                 isActiveChat={false}
+                disabled={isMessagePending}
               />
             </div>
           </div>
         )}
 
         {conversationId && (
-          <ChatInput onSendMessage={handleSendMessage} isActiveChat={true} />
+          <ChatInput
+            onSendMessage={handleSendMessage}
+            isActiveChat={true}
+            disabled={isMessagePending}
+          />
         )}
       </div>
     </>

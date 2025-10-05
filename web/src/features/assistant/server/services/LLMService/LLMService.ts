@@ -1,7 +1,7 @@
 import { ConversationCacheService } from "@/src/features/assistant/server/services/ConversationCacheService";
 import {
+  type FetchLLMInput,
   LLMResponseSchema,
-  type FetchLLM,
 } from "@/src/features/assistant/server/services/LLMService/types";
 import {
   type ChatMessage,
@@ -39,7 +39,7 @@ export default class LLMService {
     userId,
     message,
     llmApiKey,
-  }: FetchLLM): Promise<string | void> {
+  }: FetchLLMInput): Promise<string | void> {
     const previousMessageSummary = await ConversationCacheService.get(
       message.conversationId,
     );

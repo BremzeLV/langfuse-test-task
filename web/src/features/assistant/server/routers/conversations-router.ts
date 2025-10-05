@@ -58,10 +58,10 @@ export const conversationsRouter = createTRPCRouter({
         scope: "assistant:CUD",
       });
 
-      const result = await ConversationService.listConversations(
-        ctx.session.user.id,
-        input.include,
-      );
+      const result = await ConversationService.listConversations({
+        userId: ctx.session.user.id,
+        include: input.include,
+      });
 
       return result;
     }),
@@ -75,11 +75,11 @@ export const conversationsRouter = createTRPCRouter({
         scope: "assistant:CUD",
       });
 
-      const conversation = await ConversationService.getConversation(
-        input.conversationId,
-        ctx.session.user.id,
-        input.include,
-      );
+      const conversation = await ConversationService.getConversation({
+        conversationId: input.conversationId,
+        userId: ctx.session.user.id,
+        include: input.include,
+      });
 
       if (!conversation) {
         throw new TRPCError({
@@ -118,6 +118,17 @@ export const conversationsRouter = createTRPCRouter({
       });
 
       try {
+        const conversation = await ConversationService.getConversation({
+          conversationId: input.conversationId,
+          userId: ctx.session.user.id,
+        });
+        if (!conversation) {
+          throw new TRPCError({
+            code: "NOT_FOUND",
+            message: `No conversation found with id: ${input.conversationId}`,
+          });
+        }
+
         const message = await MessageService.create({
           conversationId: input.conversationId,
           userId: ctx.session.user.id,
@@ -130,8 +141,7 @@ export const conversationsRouter = createTRPCRouter({
         if (!llmApiKey) {
           throw new TRPCError({
             code: "NOT_FOUND",
-            message:
-              "No LLM API key found. Please add one in project settings.",
+            message: `No LLM API key found for project: ${input.projectId}.`,
           });
         }
 
@@ -160,6 +170,7 @@ export const conversationsRouter = createTRPCRouter({
         throw new TRPCError({
           code: "INTERNAL_SERVER_ERROR",
           message: "Failed to process message. Please try again.",
+          cause: error,
         });
       }
     }),
