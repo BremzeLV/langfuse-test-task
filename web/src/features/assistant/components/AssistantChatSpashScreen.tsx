@@ -5,14 +5,15 @@ import Link from "next/link";
 
 import { SplashScreen } from "@/src/components/ui/splash-screen";
 import { Button } from "@/src/components/ui/button";
+import useProjectIdFromURL from "@/src/hooks/useProjectIdFromURL";
 
 export type AssistantChatSpashScreenProps = {
   projectId: string;
 };
 
-export default function AssistantChatSpashScreen({
-  projectId,
-}: AssistantChatSpashScreenProps) {
+export default function AssistantChatSpashScreen() {
+  const projectId = useProjectIdFromURL();
+
   return (
     <SplashScreen
       title="No OpenAi LLM connection configured"

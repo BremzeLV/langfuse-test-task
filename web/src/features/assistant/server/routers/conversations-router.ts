@@ -105,7 +105,7 @@ export const conversationsRouter = createTRPCRouter({
         startedAt: new Date(),
       });
 
-      return conversation.id;
+      return conversation;
     }),
 
   createMessage: protectedProjectProcedure

@@ -5,24 +5,28 @@ import { PlusIcon, XIcon } from "lucide-react";
 import { ActionButton } from "@/src/components/ActionButton";
 import { ConversationsHistory } from "@/src/features/assistant/components/ConversationsHistory";
 import { cn } from "@/src/utils/tailwind";
+import { useAssistantContext } from "@/src/features/assistant/components/AssistantProvider";
+import useProjectIdFromURL from "@/src/hooks/useProjectIdFromURL";
 
 type AssistantChatSidebarProps = {
-  projectId: string;
-  conversationId?: string;
-  hasHistory: boolean;
   isSidebarOpen: boolean;
   handleSidebarOpen: (open: boolean) => void;
-  handleNewConversation: () => void;
 };
 
 export default function AssistantChatSidebar({
-  projectId,
-  conversationId,
-  hasHistory,
   isSidebarOpen,
   handleSidebarOpen,
-  handleNewConversation,
 }: AssistantChatSidebarProps) {
+  const projectId = useProjectIdFromURL() as string;
+
+  const { conversation, hasHistory, resetAssistant } = useAssistantContext();
+
+  const handleAssistantReset = () => {
+    handleSidebarOpen(false);
+
+    resetAssistant();
+  };
+
   return (
     <>
       <div
@@ -40,7 +44,7 @@ export default function AssistantChatSidebar({
               <ActionButton
                 icon={<PlusIcon className="h-4 w-4" aria-hidden="true" />}
                 variant="default"
-                onClick={() => handleNewConversation()}
+                onClick={() => handleAssistantReset()}
                 className="fr h-6 w-6 w-fit shrink-0 px-1 px-3 md:h-8"
               >
                 New
@@ -58,7 +62,7 @@ export default function AssistantChatSidebar({
           <div className="flex flex-col overflow-y-auto px-3 pb-4">
             <ConversationsHistory
               projectId={projectId}
-              selectedConversationId={conversationId}
+              selectedConversationId={conversation?.id}
               onClick={() => handleSidebarOpen(false)}
             />
           </div>

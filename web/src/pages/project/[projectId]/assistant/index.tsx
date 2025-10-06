@@ -1,29 +1,24 @@
 import React from "react";
 
 import Page from "@/src/components/layouts/page";
-import { useRouter } from "next/router";
 import { api } from "@/src/utils/api";
 import AssistantChat from "@/src/features/assistant/components/AssistantChat";
 import AssistantChatSpashScreen from "@/src/features/assistant/components/AssistantChatSpashScreen";
 import Header from "@/src/components/layouts/header";
 import { Alert, AlertDescription, AlertTitle } from "@/src/components/ui/alert";
 import { useHasProjectAccess } from "@/src/features/rbac/utils/checkProjectAccess";
+import useProjectIdFromURL from "@/src/hooks/useProjectIdFromURL";
+import { AssistantProvider } from "@/src/features/assistant/components/AssistantProvider";
 
 export default function Assistant() {
-  const router = useRouter();
-
-  let { conversationId, projectId } = router.query as {
-    conversationId: string;
-    projectId: string;
-  };
-
+  const projectId = useProjectIdFromURL();
   const hasAccess = useHasProjectAccess({
     projectId,
     scope: "assistant:CUD",
   });
 
   const hasConfiguredModels = api.assistant.hasConfiguredModels.useQuery({
-    projectId,
+    projectId: projectId!,
   }).data;
 
   if (!hasAccess) {
@@ -50,9 +45,11 @@ export default function Assistant() {
       }}
     >
       {!hasConfiguredModels ? (
-        <AssistantChatSpashScreen projectId={projectId} />
+        <AssistantChatSpashScreen />
       ) : (
-        <AssistantChat projectId={projectId} conversationId={conversationId} />
+        <AssistantProvider>
+          <AssistantChat projectId={projectId!} />
+        </AssistantProvider>
       )}
     </Page>
   );

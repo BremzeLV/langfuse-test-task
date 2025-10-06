@@ -1437,6 +1437,8 @@ model Conversations {
 
   messages               Messages[]
 
+  @@index([userId])
+  @@index([startedAt])
   @@map("conversations")
 }
 
@@ -1455,5 +1457,8 @@ model Messages {
 
   conversation           Conversations            @relation(fields: [conversationId], references: [id], onDelete: Cascade)
 
+  @@index([conversationId])
+  @@index([userId])
+  @@index([timestamp])
   @@map("messages")
 }
