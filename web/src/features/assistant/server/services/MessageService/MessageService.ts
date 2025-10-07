@@ -1,9 +1,9 @@
 import { prisma, Sender } from "@langfuse/shared/src/db";
-import {
+import type {
   CreateAndFetchAiMessageInput,
   CreateAndFetchMessageOutput,
-  type CreateMessageInput,
-  type MessageDomain,
+  CreateMessageInput,
+  MessageDomain,
 } from "./types";
 import { ConversationService } from "@/src/features/assistant/server/services/ConversationService";
 import { TRPCError } from "@trpc/server";

@@ -8,6 +8,8 @@ This part of documentation describes Assistant feature. Assistant will help you 
 
 A new navigation item `Assistant` is shown on the left side of project navigation. Langfuse project files essentially haven't changed. Langfuse changes go as far as adding new permissions and navigational changes.
 
+HTTP endpoint documentation is updated in `fern` folder.
+
 ### File structure as flow
 
 To minimize maintainability issues as this is not a native feature but a piggyback on existing functionality then all related logic is located in single folder `web/src/features/assistant`. It minimizes maintainability overhead and keeps logic neatly in one place. From there you can see all frontend and backend logic. This approach gives less risk of having issues when updating the project from the source repository.
@@ -21,6 +23,7 @@ Migrations are run the same way as Langfuse does them.
 ### How to use
 
 - `cp .env.build.example .env`
+- `pnpm run build`
 - `docker compose -f docker-compose.build.yml`
 - Login with `user@example.com` and `passsword`
 - Create project
@@ -39,6 +42,7 @@ tRPC was used to support React front end as the Langfuse project has specified s
 - Pass in better history into LLM model, most probably utilizing Vector databases
 - Support better message parsing for the Assistant model (files, images, audio)
 - Add paginated/lazy loading to messages and conversations
+- Add `projectId` to conversations table to fully seperate project Assistants
 
 ### Testing
 

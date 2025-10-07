@@ -2,11 +2,11 @@ import { useCallback, useEffect, useState } from "react";
 import { createId as createCuid } from "@paralleldrive/cuid2";
 import { Sender } from "@langfuse/shared";
 
-import { Message } from "@/src/features/assistant/types";
+import { type Message } from "@/src/features/assistant/types";
 import { api } from "@/src/utils/api";
 import useProjectIdFromURL from "@/src/hooks/useProjectIdFromURL";
 import useConversationIdFromURL from "@/src/features/assistant/hooks/useConversationFromURL";
-import { ConversationsDomain } from "@/src/features/assistant/server/services/ConversationService";
+import { type ConversationsDomain } from "@/src/features/assistant/server/services/ConversationService";
 import omit from "lodash/omit";
 
 export default function useAssistant() {
@@ -83,11 +83,11 @@ export default function useAssistant() {
       setMessages((prev) => [...prev, aiMessage]);
     },
     [
-      conversation,
       conversationId,
       projectId,
       createConversation,
       createMessage,
+      hasConversationStarted,
       utils,
     ],
   );

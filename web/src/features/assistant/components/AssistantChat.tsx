@@ -33,7 +33,7 @@ export default function AssistantChat({ projectId }: AssistantChatProps) {
 
       resetAssistant();
     }
-  }, [conversation?.id]);
+  }, [conversation?.id, projectId, resetAssistant, router]);
 
   return (
     <>

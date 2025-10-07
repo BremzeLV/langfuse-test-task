@@ -53,6 +53,12 @@ export const CreateMessageResponseSchema = z.object({
   aiMessage: MessageDomainSchema,
 });
 
+export const HasConfiguredModelsInputSchema = z.object({
+  projectId: z.string(),
+});
+
+export const HasConfiguredModelsOutputSchema = z.boolean();
+
 export type ListConversationInput = z.infer<typeof ListConversationInputSchema>;
 export type ListConversationResponse = z.infer<
   typeof ListConversationResponseSchema

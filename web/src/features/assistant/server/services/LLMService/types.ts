@@ -1,4 +1,4 @@
-import { LlmApiKeys } from "@langfuse/shared";
+import { type LlmApiKeys } from "@langfuse/shared";
 
 export type FetchLLMInput = {
   userId: string;

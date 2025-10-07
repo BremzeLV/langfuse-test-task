@@ -1,4 +1,4 @@
-import { Prisma } from "@langfuse/shared";
+import { type Prisma } from "@langfuse/shared";
 import { z } from "zod/v4";
 import { MessageDomainSchema } from "../MessageService";
 
