@@ -4,53 +4,25 @@ import {
   protectedProjectProcedure,
 } from "@/src/server/api/trpc";
 
-import { Sender } from "@langfuse/shared";
-
 import { logger } from "@langfuse/shared/src/server";
 import { TRPCError } from "@trpc/server";
 import { MessageService, ConversationService } from "@/src/features/assistant";
 import { throwIfNoProjectAccess } from "@/src/features/rbac/utils/checkProjectAccess";
-import LLMService from "@/src/features/assistant/server/services/LLMService/LLMService";
-
-const ListConversationInput = z.object({
-  projectId: z.string(),
-  include: z
-    .object({
-      messages: z
-        .object({
-          take: z.number().default(1),
-          orderBy: z.object({
-            timestamp: z.enum(["asc", "desc"]).default("desc"),
-          }),
-        })
-        .optional(),
-    })
-    .optional(),
-});
-
-const GetConversationInput = z.object({
-  projectId: z.string(),
-  conversationId: z.string(),
-  include: z
-    .object({
-      messages: z.boolean().optional(),
-    })
-    .optional(),
-});
-
-const CreateMessageInput = z.object({
-  conversationId: z.string(),
-  projectId: z.string(),
-  content: z.string(),
-});
-
-const CreateConversationInput = z.object({
-  projectId: z.string(),
-});
+import {
+  ListConversationInputSchema,
+  ListConversationResponseSchema,
+  GetConversationInputSchema,
+  CreateConversationInputSchema,
+  CreateConversationResponseSchema,
+  GetConversationResponseSchema,
+  CreateMessageResponseSchema,
+  CreateMessageInputSchema,
+} from "@/src/features/assistant/server/routers/types";
 
 export const conversationsRouter = createTRPCRouter({
   listConversations: protectedProjectProcedure
-    .input(ListConversationInput)
+    .input(ListConversationInputSchema)
+    .output(ListConversationResponseSchema)
     .query(async ({ ctx, input }) => {
       throwIfNoProjectAccess({
         session: ctx.session,
@@ -67,7 +39,8 @@ export const conversationsRouter = createTRPCRouter({
     }),
 
   getConversation: protectedProjectProcedure
-    .input(GetConversationInput)
+    .input(GetConversationInputSchema)
+    .output(GetConversationResponseSchema)
     .query(async ({ ctx, input }) => {
       throwIfNoProjectAccess({
         session: ctx.session,
@@ -92,7 +65,8 @@ export const conversationsRouter = createTRPCRouter({
     }),
 
   createConversation: protectedProjectProcedure
-    .input(CreateConversationInput)
+    .input(CreateConversationInputSchema)
+    .output(CreateConversationResponseSchema)
     .mutation(async ({ ctx, input }) => {
       throwIfNoProjectAccess({
         session: ctx.session,
@@ -109,7 +83,8 @@ export const conversationsRouter = createTRPCRouter({
     }),
 
   createMessage: protectedProjectProcedure
-    .input(CreateMessageInput)
+    .input(CreateMessageInputSchema)
+    .output(CreateMessageResponseSchema)
     .mutation(async ({ ctx, input }) => {
       throwIfNoProjectAccess({
         session: ctx.session,
@@ -118,48 +93,12 @@ export const conversationsRouter = createTRPCRouter({
       });
 
       try {
-        const conversation = await ConversationService.getConversation({
-          conversationId: input.conversationId,
+        return MessageService.createAndFetchAiMessage({
           userId: ctx.session.user.id,
-        });
-        if (!conversation) {
-          throw new TRPCError({
-            code: "NOT_FOUND",
-            message: `No conversation found with id: ${input.conversationId}`,
-          });
-        }
-
-        const message = await MessageService.create({
+          projectId: input.projectId,
           conversationId: input.conversationId,
-          userId: ctx.session.user.id,
           content: input.content,
-          sender: Sender.USER,
-          timestamp: new Date(),
         });
-
-        const llmApiKey = await LLMService.findLLMKey(input.projectId);
-        if (!llmApiKey) {
-          throw new TRPCError({
-            code: "NOT_FOUND",
-            message: `No LLM API key found for project: ${input.projectId}.`,
-          });
-        }
-
-        const responseContent = await LLMService.fetchLLM({
-          userId: ctx.session.user.id,
-          message: input,
-          llmApiKey,
-        });
-
-        const aiMessage = await MessageService.create({
-          conversationId: input.conversationId,
-          userId: ctx.session.user.id,
-          content: responseContent!,
-          sender: Sender.ASSISTANT,
-          timestamp: new Date(),
-        });
-
-        return { message, aiMessage };
       } catch (error) {
         logger.error("Assistant create message error", error);
 

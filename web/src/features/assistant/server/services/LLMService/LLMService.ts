@@ -1,8 +1,5 @@
 import { ConversationCacheService } from "@/src/features/assistant/server/services/ConversationCacheService";
-import {
-  type FetchLLMInput,
-  LLMResponseSchema,
-} from "@/src/features/assistant/server/services/LLMService/types";
+import { type FetchLLMInput } from "@/src/features/assistant/server/services/LLMService/types";
 import {
   type ChatMessage,
   ChatMessageRole,
@@ -13,6 +10,7 @@ import {
 import { decrypt } from "@langfuse/shared/encryption";
 import { prisma } from "@langfuse/shared/src/db";
 import { fetchLLMCompletion, logger } from "@langfuse/shared/src/server";
+import { TRPCError } from "@trpc/server";
 
 export default class LLMService {
   public static async findLLMKey(
@@ -97,7 +95,7 @@ export default class LLMService {
 
       await processTracedEvents();
 
-      const responseContent = LLMResponseSchema.parse(JSON.parse(completion));
+      const responseContent = JSON.parse(completion);
 
       await ConversationCacheService.set(
         message.conversationId,
@@ -107,7 +105,12 @@ export default class LLMService {
       return responseContent.message;
     } catch (error) {
       logger.error("Assistant create message error", error);
-      throw error;
+
+      throw new TRPCError({
+        code: "INTERNAL_SERVER_ERROR",
+        message: `Assistant create message error`,
+        cause: error,
+      });
     }
   }
 }

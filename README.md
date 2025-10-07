@@ -1,5 +1,54 @@
 <img width="4856" height="1000" alt="github-banner" src="https://github.com/user-attachments/assets/6f435ef3-1194-4e26-87af-aa13826bbb5f" />
 
+## 🤖 Assistant feature
+
+This part of documentation describes Assistant feature. Assistant will help you out with anything you ask him. Don't be shy asking him questions, he is here to help.
+
+### What changed?
+
+A new navigation item `Assistant` is shown on the left side of project navigation. Langfuse project files essentially haven't changed. Langfuse changes go as far as adding new permissions and navigational changes.
+
+### File structure as flow
+
+To minimize maintainability issues as this is not a native feature but a piggyback on existing functionality then all related logic is located in single folder `web/src/features/assistant`. It minimizes maintainability overhead and keeps logic neatly in one place. From there you can see all frontend and backend logic. This approach gives less risk of having issues when updating the project from the source repository.
+
+Communication is done through `React` <-> `tRPC` but there are`HTTP API` endpoints you can use to access Conversations and Messages as well as send messages to the LLM model. All requests and responses are utilizing `zod` Schemas to safeguard future changes in the logic across different route implementations. Logic is shared between both approaches.
+
+LLM implementation has a really simple memory utilizing `Redis`. Once it gives the answer it summarizes output and stores in Redis for the next message in conversation so you can have super shallow contextual conversation with the Assistant.
+
+Migrations are run the same way as Langfuse does them.
+
+### How to use
+
+- `cp .env.build.example .env`
+- `docker compose -f docker-compose.build.yml`
+- Login with `user@example.com` and `passsword`
+- Create project
+- Add OpenAI API key in project settings
+- Have `assistant:CUD` permission
+- Navigate to Assistant and use it
+
+### What to improve?
+
+tRPC was used to support React front end as the Langfuse project has specified so. Unfortunately, streaming was not fully supported in Langfuse implementation despite tRPC itself supporting streaming as of around April 2025. Probably because the streaming support to tRPC was introduced so recently Langfuse itself is using `HTTP` for playground feature.
+
+#### List of improvements
+
+- Add full support for streaming in tRPC
+- Move Assistant to streaming AI responses
+- Pass in better history into LLM model, most probably utilizing Vector databases
+- Support better message parsing for the Assistant model (files, images, audio)
+- Add paginated/lazy loading to messages and conversations
+
+### Testing
+
+- `cp .env.dev.example .env`
+- `cp .env.test.example .env.test`
+- `cd web`
+- `pnpm test-sync --testPathPattern="conversations.servertest.ts"`
+- `pnpm test-sync --testPathPattern="assistant.servertest"`
+
+
 <div align="center">
    <div>
       <h3>

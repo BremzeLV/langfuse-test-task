@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/fern-api/fern/main/fern.schema.json
+imports:
+  commons: ./commons.yml
+service:
+  auth: true
+  base-path: /api/public
+  endpoints:
+    get:
+      docs: Get Conversations associated with userId
+      method: GET
+      path: /conversations
+      response: list<Conversation>
+
+    post:
+      docs: Creates new conversation
+      method: POST
+      path: /conversations
+      request:
+        name: CreateConversationRequest
+        body:
+          properties:
+            projectId: string
+            docs: The project identifier associated with the message
+      response: Conversation
+
+    getConversation:
+      docs: Get Conversation associated with conversationId
+      method: GET
+      path: /conversations/{conversationId}
+      path-parameters:
+        conversationId: string
+      response: Conversation
+
+    createMessages:
+      docs: Creates message and retrives response from LLM
+      method: PUT
+      path: /conversations/{conversationId}/messages
+      path-parameters:
+        conversationId: string
+      request:
+        name: CreateMessageRequest
+        body:
+          properties:
+            conversationId: string
+            docs: The conversation identifier associated with the message
+            projectId: string
+            docs: The project identifier associated with the message
+            content: string
+            docs: The message content
+      response: CreateMessagesResponse
+
+types:
+  Message:
+    properties:
+      id:
+        type: string
+        docs: The unique identifier of a message
+      conversationId:
+        type: string
+        docs: The conversation identifier associated with the message
+      userId:
+        type: string
+        docs: The user identifier associated with the trace
+      sender:
+        type: enum:
+          - USER
+          - ASSISTANT
+      content: 
+        type: string
+        docs: Message text
+      timestamp:
+        type: datetime
+        docs: The timestamp when the message was created
+  Conversation:
+    id:
+      type: string
+      docs: The unique identifier of a conversation
+    userId:
+      type: string
+      docs: The user identifier associated with the trace
+    startedAt:
+      type: datetime
+      docs: The timestamp when the message was created
+    messages:
+        type: optional<list<Message>>
+        docs: Messages associated with the conversation
+  CreateMessagesResponse:
+    message: Message
+    aiMessage: Message

@@ -120,12 +120,12 @@ describe("conversations trpc", () => {
 
   describe("createConversation", () => {
     it("should create conversation", async () => {
-      const conversationId = await caller.conversations.createConversation({
+      const conversation = await caller.conversations.createConversation({
         projectId,
       });
 
       const createdConversation = await prisma.conversations.findFirst({
-        where: { id: conversationId },
+        where: { id: conversation.id },
       });
 
       expect(createdConversation).toEqual(
@@ -156,12 +156,12 @@ describe("conversations trpc", () => {
     });
 
     it("should call createMessage, call LLM and return both messages", async () => {
-      const conversationId = await caller.conversations.createConversation({
+      const conversation = await caller.conversations.createConversation({
         projectId,
       });
 
       const message = await caller.conversations.createMessage({
-        conversationId,
+        conversationId: conversation.id,
         projectId,
         content: userContent,
       });
@@ -173,12 +173,12 @@ describe("conversations trpc", () => {
     });
 
     it("should call createMessage, call LLM and return both messages", async () => {
-      const conversationId = await caller.conversations.createConversation({
+      const conversation = await caller.conversations.createConversation({
         projectId,
       });
 
       const message = await caller.conversations.createMessage({
-        conversationId,
+        conversationId: conversation.id,
         projectId,
         content: userContent,
       });
@@ -194,13 +194,13 @@ describe("conversations trpc", () => {
         .spyOn(LLMService, "fetchLLM")
         .mockRejectedValue(new Error("ai failed"));
 
-      const conversationId = await caller.conversations.createConversation({
+      const conversation = await caller.conversations.createConversation({
         projectId,
       });
 
       await expect(
         caller.conversations.createMessage({
-          conversationId,
+          conversationId: conversation.id,
           projectId,
           content: userContent,
         }),
