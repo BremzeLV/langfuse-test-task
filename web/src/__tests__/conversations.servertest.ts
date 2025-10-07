@@ -8,9 +8,10 @@ import { appRouter } from "@/src/server/api/root";
 import { createInnerTRPCContext } from "@/src/server/api/trpc";
 import LLMService from "@/src/features/assistant/server/services/LLMService/LLMService";
 import { createOrgProjectAndApiKey } from "@langfuse/shared/src/server";
+import { randomUUID } from "crypto";
 
 describe("conversations trpc", () => {
-  const projectId = "7a88fb47-b4e2-43b8-a06c-a5ce950dc53a";
+  const projectId = randomUUID();
 
   beforeEach(async () => {
     jest.clearAllMocks();

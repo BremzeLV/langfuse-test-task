@@ -23,8 +23,7 @@ Migrations are run the same way as Langfuse does them.
 ### How to use
 
 - `cp .env.build.example .env`
-- `pnpm run build`
-- `docker compose -f docker-compose.build.yml`
+- `docker compose -f docker-compose.build.yml up`
 - Login with `user@example.com` and `passsword`
 - Create project
 - Add OpenAI API key in project settings
@@ -46,6 +45,9 @@ tRPC was used to support React front end as the Langfuse project has specified s
 
 ### Testing
 
+- Make sure docker is running
+- `pnpm install`
+- `pnpm run build`
 - `cp .env.dev.example .env`
 - `cp .env.test.example .env.test`
 - `cd web`
