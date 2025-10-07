@@ -61,21 +61,14 @@ describe("assistant trpc", () => {
     });
 
     it("should return true when llm model is configured", async () => {
-      const secret = "test-secret";
-      const provider = "openai";
-      const adapter = LLMAdapter.OpenAI;
-      const customModels = ["fancy-gpt-3.5-turbo"];
-      const baseURL = "https://custom.openai.com/v1";
-      const withDefaultModels = false;
-
       await caller.llmApiKey.create({
         projectId,
-        secretKey: secret,
-        provider,
-        adapter,
-        baseURL,
-        customModels,
-        withDefaultModels,
+        secretKey: "test-secret",
+        provider: "openai",
+        adapter: LLMAdapter.OpenAI,
+        baseURL: "https://custom.openai.com/v1",
+        customModels: ["fancy-gpt-3.5-turbo"],
+        withDefaultModels: false,
       });
 
       const hasConfiguredModels = await caller.assistant.hasConfiguredModels({
