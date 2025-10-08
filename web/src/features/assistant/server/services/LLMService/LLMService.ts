@@ -19,7 +19,6 @@ export default class LLMService {
     const llmKey = await prisma.llmApiKeys.findFirst({
       where: {
         projectId,
-        provider: "openai",
         adapter: LLMAdapter.OpenAI,
       },
     });
@@ -106,11 +105,7 @@ export default class LLMService {
     } catch (error) {
       logger.error("Assistant create message error", error);
 
-      throw new TRPCError({
-        code: "INTERNAL_SERVER_ERROR",
-        message: `Assistant create message error`,
-        cause: error,
-      });
+      throw error;
     }
   }
 }

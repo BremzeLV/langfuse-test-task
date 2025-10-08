@@ -19,7 +19,8 @@ export default function AssistantChatSidebar({
 }: AssistantChatSidebarProps) {
   const projectId = useProjectIdFromURL() as string;
 
-  const { conversation, hasHistory, resetAssistant } = useAssistantContext();
+  const { conversation, hasHistory, isCreateMessagePending, resetAssistant } =
+    useAssistantContext();
 
   const handleAssistantReset = () => {
     handleSidebarOpen(false);
@@ -44,6 +45,7 @@ export default function AssistantChatSidebar({
               <ActionButton
                 icon={<PlusIcon className="h-4 w-4" aria-hidden="true" />}
                 variant="default"
+                disabled={isCreateMessagePending}
                 onClick={() => handleAssistantReset()}
                 className="fr h-6 w-6 w-fit shrink-0 px-1 px-3 md:h-8"
               >
