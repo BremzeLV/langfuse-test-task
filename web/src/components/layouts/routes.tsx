@@ -18,6 +18,7 @@ import {
   SquarePercent,
   ClipboardPen,
   Clock,
+  Bot,
 } from "lucide-react";
 import { type ReactNode } from "react";
 import { type Entitlement } from "@/src/features/entitlements/constants/entitlements";
@@ -94,6 +95,14 @@ export const ROUTES: Route[] = [
     icon: LayoutDashboard,
     productModule: "dashboards",
     section: RouteSection.Main,
+  },
+  {
+    title: "Assistant",
+    pathname: "/project/[projectId]/assistant",
+    icon: Bot,
+    productModule: "assistant",
+    section: RouteSection.Main,
+    show: ({ organization }) => organization !== undefined,
   },
   {
     title: "Tracing",

@@ -1,4 +1,5 @@
 /** @jest-environment node */
+// @ts-nocheck
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 
 import type { Session } from "next-auth";

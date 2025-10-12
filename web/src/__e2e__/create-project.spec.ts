@@ -112,6 +112,7 @@ test.describe("Create project", () => {
     { title: "Sessions", url: "/sessions" },
     { title: "Tracing", url: "/observations", subTitle: "Observations" },
     { title: "Scores", url: "/scores" },
+    { title: "Assistant", url: "/assistant" },
   ].forEach(({ title, url, subTitle }) => {
     test(`Check ${title} ${subTitle ? `- ${subTitle}` : ""} page`, async ({
       page,

@@ -1429,3 +1429,36 @@ enum SurveyName {
 
   @@map("SurveyName")
 }
+
+model Conversations {
+  id                     String                   @id @default(cuid())
+  userId                 String                   @map("user_id")
+  startedAt              DateTime                 @default(now()) @map("started_at")
+
+  messages               Messages[]
+
+  @@index([userId])
+  @@index([startedAt])
+  @@map("conversations")
+}
+
+enum Sender {
+  USER
+  ASSISTANT
+}
+
+model Messages {
+  id                     String                   @id @default(cuid())
+  conversationId         String                   @map("conversation_id")
+  userId                 String                   @map("user_id")
+  sender                 Sender
+  content                String                   @db.Text
+  timestamp              DateTime                 @default(now())
+
+  conversation           Conversations            @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId])
+  @@index([userId])
+  @@index([timestamp])
+  @@map("messages")
+}

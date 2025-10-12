@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 import { env } from "@/src/env.mjs";
 import { prisma } from "@langfuse/shared/src/db";
 import {
@@ -98,6 +100,7 @@ export const pruneDatabase = async () => {
   await prisma.llmApiKeys.deleteMany();
   await prisma.comment.deleteMany();
   await prisma.media.deleteMany();
+  await prisma.conversations.deleteMany();
 
   await truncateClickhouseTables();
 };

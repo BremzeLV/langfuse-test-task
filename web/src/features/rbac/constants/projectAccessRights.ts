@@ -75,6 +75,8 @@ const projectScopes = [
 
   "automations:CUD",
   "automations:read",
+
+  "assistant:CUD",
 ] as const;
 
 // type string of all Resource:Action, e.g. "members:read"
@@ -134,6 +136,7 @@ export const projectRoleAccessRights: Record<Role, ProjectScope[]> = {
     "TableViewPresets:read",
     "automations:CUD",
     "automations:read",
+    "assistant:CUD",
   ],
   ADMIN: [
     "project:read",
@@ -187,6 +190,7 @@ export const projectRoleAccessRights: Record<Role, ProjectScope[]> = {
     "TableViewPresets:read",
     "automations:CUD",
     "automations:read",
+    "assistant:CUD",
   ],
   MEMBER: [
     "project:read",
@@ -225,6 +229,7 @@ export const projectRoleAccessRights: Record<Role, ProjectScope[]> = {
     "TableViewPresets:CUD",
     "TableViewPresets:read",
     "automations:read",
+    "assistant:CUD",
   ],
   VIEWER: [
     "project:read",
